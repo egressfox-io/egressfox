@@ -76,7 +76,7 @@ RUN --mount=type=cache,id=egressfox-go-modules,target=/go/pkg/mod,sharing=shared
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -mod=readonly -p=${GO_BUILD_PARALLEL} -trimpath -buildvcs=false -tags=with_quic,with_utls \
       -ldflags="-s -w -buildid= -X github.com/sagernet/sing-box/constant.Version=1.14.1" -o /out/egressfox-engine-s ./cmd/sing-box
 
-FROM --platform=$BUILDPLATFORM alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6 AS materials
+FROM --platform=$BUILDPLATFORM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS materials
 RUN apk add --no-cache ca-certificates=20260909-r0
 COPY --from=release-tool /out/releasectl /usr/local/bin/releasectl
 COPY release/manifest.json /release/manifest.json
